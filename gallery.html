@@ -11,6 +11,14 @@ nav: gallery
 <meta name="description" content="Browse finished oil paintings and custom woodworking pieces built by Created By Ham LLC in Peaster, TX.">
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="style.css">
+<style>
+.masonry-grid figure.retail-gallery-card{aspect-ratio:auto;align-self:start;cursor:default;background:var(--cream);color:var(--dark)}
+.masonry-grid figure.retail-gallery-card img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;cursor:zoom-in}
+.masonry-grid figure.retail-gallery-card:hover img{transform:none}
+.masonry-grid figure.retail-gallery-card figcaption{position:static;opacity:1;transform:none;background:none;color:inherit;padding:12px 12px 0;font-size:1rem}
+.retail-gallery-card .btn{white-space:normal;width:100%;font-size:.85rem;padding:10px 8px}
+@media(max-width:600px){.masonry-grid figure.retail-gallery-card{grid-column:1/-1}}
+</style>
 </head>
 <body>
 
@@ -70,7 +78,7 @@ nav: gallery
         <img src="work_6.jpg" alt="Cedar outdoor TV cabinet mounted on a covered patio">
         <figcaption>Outdoor TV Cabinet</figcaption>
       </figure>
-      <figure data-category="decor">
+      <figure class="retail-gallery-card" data-category="decor">
         <img src="work_7.jpg" alt="Handmade Wooden Crosses">
         <figcaption>Handcrafted Wooden Crosses</figcaption>
         <div style="padding:12px;display:grid;gap:10px;cursor:default">
