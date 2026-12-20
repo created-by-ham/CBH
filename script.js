@@ -41,6 +41,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     document.querySelectorAll('.masonry-grid figure, .work-grid a').forEach(function (el) {
       el.addEventListener('click', function (e) {
+        if (e.target.closest('button, input, select, a[href="shopping-cart.html"]')) return;
         e.preventDefault();
         var img = el.querySelector('img');
         if (!img) return;
