@@ -26,24 +26,25 @@ nav: garden
     <h2>Choose Your Collection</h2>
     <p>Handcrafted, kid-sized garden gear for growing imaginations. Inspired by our grandchildren and the memories made helping Grandma in the garden. Grandma teaches them how to grow flowers and vegetables; Grandpa builds the equipment for their adventures.</p>
     <div class="offer-grid">
-      <div class="offer-card"><h3>Original Collection &mdash; $250</h3><p>Where little adventures begin. Our original five-piece design with black walnut accents.</p><p>Save $35 compared with individual pieces.</p></div>
-      <div class="offer-card"><h3>Ryley Edition &mdash; $295</h3><p>Little hands, colorful dreams. Named in honor of our granddaughter, with accents in her favorite purpleheart wood.</p></div>
-      <div class="offer-card"><h3>Gideon Little Explorer &mdash; $285</h3><p>Little hands, big adventures. Named in honor of our grandson, with white oak accents.</p></div>
+      <div class="offer-card"><h3>Original Collection &mdash; $250</h3><p>Where little adventures begin. Our original five-piece design with black walnut accents.</p><p>Save $35 compared with individual pieces.</p><button type="button" class="btn btn-primary" data-add-product="original">Add to Cart</button></div>
+      <div class="offer-card"><h3>Ryley Edition &mdash; $295</h3><p>Little hands, colorful dreams. Named in honor of our granddaughter, with accents in her favorite purpleheart wood.</p><button type="button" class="btn btn-primary" data-add-product="ryley">Add to Cart</button></div>
+      <div class="offer-card"><h3>Gideon Little Explorer &mdash; $285</h3><p>Little hands, big adventures. Named in honor of our grandson, with white oak accents.</p><button type="button" class="btn btn-primary" data-add-product="gideon">Add to Cart</button></div>
     </div>
     <h3>Build Your Own Collection</h3>
     <div class="offer-grid">
-      <div class="offer-card"><h3>Junior Raised Planter &mdash; $65</h3><p>Grow flowers, vegetables and big smiles.</p></div>
-      <div class="offer-card"><h3>Junior Potting Station &mdash; $125</h3><p>A kid-sized workspace for planting, potting and exploring nature.</p></div>
-      <div class="offer-card"><h3>Harvest Basket &mdash; $30</h3><p>The perfect size for picking vegetables, flowers and treasures.</p></div>
-      <div class="offer-card"><h3>Junior Gardening Bench &mdash; $35</h3><p>A sturdy, portable seat for little gardeners.</p></div>
-      <div class="offer-card"><h3>Garden Tool Caddy &mdash; $30</h3><p>Keep garden tools organized and ready for the next adventure.</p></div>
+      <div class="offer-card"><h3>Junior Raised Planter &mdash; $65</h3><p>Grow flowers, vegetables and big smiles.</p><button type="button" class="btn btn-primary" data-add-product="planter">Add to Cart</button></div>
+      <div class="offer-card"><h3>Junior Potting Station &mdash; $125</h3><p>A kid-sized workspace for planting, potting and exploring nature.</p><button type="button" class="btn btn-primary" data-add-product="station">Add to Cart</button></div>
+      <div class="offer-card"><h3>Harvest Basket &mdash; $30</h3><p>The perfect size for picking vegetables, flowers and treasures.</p><button type="button" class="btn btn-primary" data-add-product="basket">Add to Cart</button></div>
+      <div class="offer-card"><h3>Junior Gardening Bench &mdash; $35</h3><p>A sturdy, portable seat for little gardeners.</p><button type="button" class="btn btn-primary" data-add-product="bench">Add to Cart</button></div>
+      <div class="offer-card"><h3>Garden Tool Caddy &mdash; $30</h3><p>Keep garden tools organized and ready for the next adventure.</p><button type="button" class="btn btn-primary" data-add-product="caddy">Add to Cart</button></div>
     </div>
-    <p>Made to order. Personalization available. Contact us for upgrade options on individual pieces.</p>
-    <a href="index.html#contact" class="btn btn-primary garden-cta">Request Your Collection</a>
+    <p>Made to order. Contact us directly for any custom work or personalization.</p>
+    <a href="#cart" class="btn btn-primary garden-cta">View Shopping Cart</a>
   </div>
 </section>
-</main>
+<section class="section" id="cart"><div class="wrap"><h2>Your Shopping Cart</h2><p id="cart-status" role="status" aria-live="polite"></p><div id="cart-items"></div><p><strong>Subtotal: <span id="cart-total">$0.00</span></strong></p><p>Shipping and applicable sales tax are not included. Online payment is not yet available.</p><button class="btn" type="button" disabled>Checkout coming soon</button> <button class="btn btn-primary" id="cart-inquiry" type="button">Email Cart Inquiry</button><p>Custom projects are quoted separately. <a href="mailto:createdbyham76@gmail.com">Email us</a> or <a href="tel:+18178186042">call (817) 818-6042</a>.</p></div></section></main>
 {% include footer.html %}
 <script src="script.js"></script>
+<script src="retail-cart.js"></script>
 </body>
 </html>
