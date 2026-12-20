@@ -1,0 +1,13 @@
+(() => {
+"use strict";
+const catalog = Object.freeze({original:["Original Collection",250],ryley:["Ryley Edition",295],gideon:["Gideon Little Explorer",285],planter:["Junior Raised Planter",65],station:["Junior Potting Station",125],basket:["Harvest Basket",30],bench:["Junior Gardening Bench",35],caddy:["Garden Tool Caddy",30]});
+const key="cbh-retail-cart-v1"; let cart={};
+try {const saved=JSON.parse(localStorage.getItem(key)||"{}");for(const id of Object.keys(catalog)){if(Number.isInteger(saved[id])&&saved[id]>0&&saved[id]<=99)cart[id]=saved[id];}}catch(e){}
+const items=document.getElementById("cart-items"),total=document.getElementById("cart-total"),status=document.getElementById("cart-status"),inquiry=document.getElementById("cart-inquiry");
+const money=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n);
+function change(id,delta){if(!Object.hasOwn(catalog,id))return;let n=Math.min(99,Math.max(0,(cart[id]||0)+delta));if(n)cart[id]=n;else delete cart[id];try{localStorage.setItem(key,JSON.stringify(cart));}catch(e){}render();status.textContent=catalog[id][0]+" quantity: "+n;}
+function render(){items.replaceChildren();let sum=0,count=0;for(const [id,n] of Object.entries(cart)){const [name,price]=catalog[id];sum+=price*n;count+=n;const row=document.createElement("div");row.style.cssText="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #bbb";const label=document.createElement("span");label.textContent=name+" — "+money(price)+" × "+n+" = "+money(price*n);row.append(label);for(const [caption,delta] of [["−",-1],["+",1],["Remove",-n]]){const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=caption;b.setAttribute("aria-label",caption+" "+name);b.addEventListener("click",()=>change(id,delta));row.append(b);}items.append(row);}if(!count)items.textContent="Your cart is empty.";total.textContent=money(sum);inquiry.disabled=!count;status.textContent=count+" item(s) in cart.";}
+document.querySelectorAll("[data-add-product]").forEach(b=>b.addEventListener("click",()=>change(b.dataset.addProduct,1)));
+inquiry.addEventListener("click",()=>{const lines=Object.entries(cart).map(([id,n])=>n+" × "+catalog[id][0]+" — "+money(n*catalog[id][1]));location.href="mailto:createdbyham76@gmail.com?subject="+encodeURIComponent("Retail product inquiry")+"&body="+encodeURIComponent("Hello, I am interested in:\n"+lines.join("\n")+"\nSubtotal: "+total.textContent+"\nPlease confirm availability, tax and fulfillment. This is an inquiry, not a paid order.");});
+render();
+})();
