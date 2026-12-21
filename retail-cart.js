@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const catalog = Object.freeze({original:["Original Collection",250],ryley:["Ryley Edition",295],gideon:["Gideon Little Explorer",285],planter:["Junior Raised Planter",65],station:["Junior Potting Station",125],basket:["Harvest Basket",30],bench:["Junior Gardening Bench",35],caddy:["Garden Tool Caddy",30],cross12:["Handcrafted Wooden Cross — 12 inches tall",55],cross24:["Handcrafted Wooden Cross — 24 inches tall",100]});
+const catalog = Object.freeze({original:["Makayla Edition",250],ryley:["Ryley Edition",295],gideon:["Gideon Little Explorer",285],planter:["Junior Raised Planter",65],station:["Junior Potting Station",125],basket:["Harvest Basket",30],bench:["Junior Gardening Bench",35],caddy:["Garden Tool Caddy",30],cross12:["Handcrafted Wooden Cross — 12 inches tall",55],cross24:["Handcrafted Wooden Cross — 24 inches tall",100]});
 const key="cbh-retail-cart-v1"; let cart={};
 function load(){cart={};try {const saved=JSON.parse(localStorage.getItem(key)||"{}");for(const id of Object.keys(catalog)){if(Number.isInteger(saved[id])&&saved[id]>0&&saved[id]<=99)cart[id]=saved[id];}}catch(e){}}
 load();
